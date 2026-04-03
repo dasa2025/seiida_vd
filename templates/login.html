@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main class="center-layout">
+    <section class="panel auth-panel">
+      <p class="eyebrow">Acceso institucional</p>
+      <h1>Consulta formal de evaluación docente</h1>
+      <p class="hero-text">
+        Inicia sesión con tu ID docente o con tu cuenta administrativa para
+        revisar la información correspondiente.
+      </p>
+
+      <form method="post" class="auth-form stacked">
+        <label class="field">
+          <span>ID docente o correo</span>
+          <input name="identifier" type="text" autocomplete="username" required />
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="primary-btn wide">Entrar</button>
+      </form>
+    </section>
+  </main>
+{% endblock %}

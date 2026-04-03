@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: seiida-docente-web
+    runtime: python
+    plan: starter
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: seiida-docente-db
+          property: connectionString
+      - key: PASSWORD_HASH_METHOD
+        value: pbkdf2:sha256:600000
+databases:
+  - name: seiida-docente-db
+    plan: basic-256mb
+    region: oregon
+    postgresMajorVersion: "18"

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main class="stack-layout">
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Usuarios</p>
+          <h1>Gestión de accesos docentes</h1>
+        </div>
+        <a href="{{ url_for('main.dashboard') }}" class="ghost-link">Volver al panel</a>
+      </div>
+
+      <form method="get" class="auth-form search-bar">
+        <label class="field">
+          <span>Buscar por ID docente</span>
+          <input name="q" type="text" value="{{ search }}" />
+        </label>
+        <button type="submit" class="primary-btn">Buscar</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID docente</th>
+              <th>Activo</th>
+              <th>Cambio pendiente</th>
+              <th>Último acceso</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+              <tr>
+                <td>{{ user.teacher_id }}</td>
+                <td>{{ "Sí" if user.is_active else "No" }}</td>
+                <td>{{ "Sí" if user.must_change_password else "No" }}</td>
+                <td>{{ user.last_login_at.strftime("%Y-%m-%d %H:%M") if user.last_login_at else "Sin acceso" }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('main.reset_password') }}">
+                    <input type="hidden" name="user_id" value="{{ user.id }}" />
+                    <button type="submit" class="ghost-btn">Resetear contraseña</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+{% endblock %}

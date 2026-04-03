@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main class="center-layout">
+    <section class="hero">
+      <div class="hero-copy panel">
+        <p class="eyebrow">Resultado personal</p>
+        <h1>Tu evaluación docente</h1>
+        {% if teacher %}
+          <p class="hero-text">
+            Consulta tu resultado consolidado y la clasificación institucional
+            asociada a tu desempeño y conducta.
+          </p>
+        {% else %}
+          <p class="hero-text">
+            Tu usuario está autenticado, pero todavía no tiene un registro
+            docente asociado en la base importada.
+          </p>
+        {% endif %}
+      </div>
+
+      {% if teacher %}
+        <article class="panel teacher-card">
+          <div class="teacher-card-top">
+            <div>
+              <p class="muted-label">ID docente</p>
+              <h2>{{ teacher.teacher_id }}</h2>
+            </div>
+            <div class="score-orb">
+              <span>{{ "%.2f"|format(teacher.mean_score or 0) }}</span>
+              <small>/ 100</small>
+            </div>
+          </div>
+
+          <div class="teacher-grid">
+            <div class="metric-card">
+              <p>Unidad académica</p>
+              <strong>{{ teacher.academic_unit }}</strong>
+            </div>
+            <div class="metric-card">
+              <p>Desempeño</p>
+              <strong>{{ teacher.performance_category }}</strong>
+            </div>
+            <div class="metric-card">
+              <p>Conducta</p>
+              <strong>{{ teacher.conduct_category }}</strong>
+            </div>
+            <div class="metric-card">
+              <p>Posición relativa</p>
+              <strong>
+                {% if percentile is not none %}
+                  Percentil {{ percentile }}
+                {% else %}
+                  Sin dato disponible
+                {% endif %}
+              </strong>
+            </div>
+          </div>
+
+          {% if current_user.must_change_password %}
+            <div class="inline-message">
+              Te recomendamos cambiar tu contraseña temporal antes de salir.
+            </div>
+          {% endif %}
+        </article>
+      {% endif %}
+    </section>
+  </main>
+{% endblock %}

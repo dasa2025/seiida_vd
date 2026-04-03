@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main class="center-layout">
+    <section class="panel auth-panel wide-panel">
+      <p class="eyebrow">Carga institucional</p>
+      <h1>Importar resultados desde Excel</h1>
+      <p class="hero-text">
+        Sube el archivo consolidado `.xlsx` para actualizar docentes, puntajes
+        y accesos. Los usuarios nuevos recibirán contraseña temporal.
+      </p>
+
+      <form method="post" enctype="multipart/form-data" class="auth-form stacked">
+        <label class="field">
+          <span>Archivo Excel</span>
+          <input name="workbook" type="file" accept=".xlsx" required />
+        </label>
+        <button type="submit" class="primary-btn wide">Importar archivo</button>
+      </form>
+
+      <div class="action-card">
+        <p class="muted-label">Contraseñas temporales</p>
+        <p class="hero-text compact">
+          Descarga el último CSV generado para entregar credenciales iniciales
+          a los docentes nuevos creados durante la importación.
+        </p>
+        {% if export_exists %}
+          <a href="{{ url_for('main.download_passwords') }}" class="primary-link">Descargar CSV</a>
+        {% else %}
+          <p class="inline-message">Todavía no hay un CSV disponible.</p>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+{% endblock %}

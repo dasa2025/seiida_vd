@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <main class="stack-layout">
+    <section class="hero">
+      <div class="hero-copy panel">
+        <p class="eyebrow">Administración</p>
+        <h1>Panel de control SEIIDA</h1>
+        <p class="hero-text">
+          Desde aquí puedes supervisar los registros importados y gestionar
+          accesos de docentes.
+        </p>
+      </div>
+
+      <div class="panel summary-grid">
+        <article class="summary-card">
+          <span>{{ summary.teachers }}</span>
+          <small>registros docentes</small>
+        </article>
+        <article class="summary-card">
+          <span>{{ summary.users }}</span>
+          <small>usuarios docentes</small>
+        </article>
+        <article class="summary-card">
+          <span>{{ summary.active_users }}</span>
+          <small>usuarios activos</small>
+        </article>
+        <article class="summary-card">
+          <span>{{ summary.pending_password_change }}</span>
+          <small>con cambio pendiente</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Navegación</p>
+          <h2>Acciones rápidas</h2>
+        </div>
+        <div class="inline-actions">
+          <a href="{{ url_for('main.import_data') }}" class="ghost-link">Importar Excel</a>
+          <a href="{{ url_for('main.manage_users') }}" class="primary-link">Gestionar usuarios</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID docente</th>
+              <th>Puntaje</th>
+              <th>Unidad</th>
+              <th>Desempeño</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for teacher in teachers %}
+              <tr>
+                <td>{{ teacher.teacher_id }}</td>
+                <td>{{ "%.2f"|format(teacher.mean_score or 0) }}</td>
+                <td>{{ teacher.academic_unit }}</td>
+                <td>{{ teacher.performance_category }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+{% endblock %}
